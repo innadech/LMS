@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LMS - Australia University</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <header class="bg-light border-bottom mb-4">
+      <div class="container d-flex justify-content-between py-3">
+        <h4>LMS System</h4>
+
+        <nav>
+          <a class="nav-link d-inline" href="index.html">Home</a>
+          <a class="nav-link d-inline" href="signup.html">Sign Up</a>
+          <a class="nav-link d-inline" href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container mt-4">
+      <h2>Login</h2>
+      <p>Access your account</p>
+
+      <form onsubmit="return validateLoginForm()" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="loginEmail"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+
+        <div class="form-group mt-3">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            name="password"
+            id="loginPassword"
+            class="form-control"
+            minlength="8"
+            required
+          />
+          <div class="invalid-feedback">Password is required.</div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">Login</button>
+      </form>
+    </div>
+
+    <script>
+      function validateLoginForm() {
+        let valid = true
+        let email = document.getElementById('loginEmail')
+        let password = document.getElementById('loginPassword')
+
+        email.classList.remove('is-invalid')
+        password.classList.remove('is-invalid')
+
+        let emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/
+
+        if (!emailRegex.test(email.value)) {
+          email.classList.add('is-invalid')
+          valid = false
+        }
+
+        if (password.value === '') {
+          password.classList.add('is-invalid')
+          valid = false
+        }
+
+        return valid
+      }
+    </script>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+      <p class="mb-0">&copy; 2026 Australia University LMS Project</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
